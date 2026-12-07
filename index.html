@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Palaro ni Kuya Jaymark 2026 Online Edition</title>
+
+<style>
+:root {
+  --bg:#080d18;
+  --panel:#111c30;
+  --panel2:#17243a;
+  --text:#edf4ff;
+  --muted:#91a4c2;
+  --accent:#43e0c0;
+  --accent2:#7c8cff;
+  --danger:#ff657a;
+  --line:#283a56;
+}
+
+* { box-sizing:border-box; }
+
+body {
+  margin:0;
+  min-height:100vh;
+  background:
+    radial-gradient(circle at top,#172d4c 0,#080d18 48%);
+  color:var(--text);
+  font-family:Arial, sans-serif;
+}
+
+.container {
+  width:min(760px,94%);
+  margin:auto;
+  padding:25px 0 50px;
+}
+
+header {
+  text-align:center;
+  padding:20px 5px 25px;
+}
+
+.logo {
+  display:inline-block;
+  color:var(--accent);
+  border:1px solid var(--accent);
+  padding:7px 14px;
+  border-radius:30px;
+  font-size:11px;
+  font-weight:bold;
+  letter-spacing:3px;
+  margin-bottom:14px;
+}
+
+h1 {
+  font-size:clamp(27px,7vw,42px);
+  letter-spacing:2px;
+  line-height:1.15;
+  margin:0;
+}
+
+.subtitle {
+  color:var(--muted);
+  font-size:12px;
+  letter-spacing:3px;
+  margin-top:12px;
+}
+
+.card {
+  background:rgba(17,28,48,.96);
+  border:1px solid var(--line);
+  border-radius:20px;
+  padding:23px;
+  box-shadow:0 15px 45px #0005;
+}
+
+.hidden { display:none !important; }
+
+.center { text-align:center; }
+
+.muted {
+  color:var(--muted);
+  line-height:1.6;
+}
+
+button {
+  border:0;
+  border-radius:12px;
+  padding:14px 18px;
+  font-weight:bold;
+  cursor:pointer;
+  font-size:14px;
+  transition:.2s;
+}
+
+button:active { transform:scale(.97); }
+
+.primary {
+  background:var(--accent);
+  color:#06131a;
+  width:100%;
+  margin-top:18px;
+}
+
+.secondary {
+  background:var(--panel2);
+  color:var(--text);
+  border:1px solid var(--line);
+}
+
+.top-info {
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  flex-wrap:wrap;
+  color:var(--muted);
+  font-size:12px;
+  margin-bottom:15px;
+}
+
+.progress-track {
+  height:7px;
+  background:#26354d;
+  border-radius:20px;
+  overflow:hidden;
+  margin:10px 0 22px;
+}
+
+.progress-fill {
+  height:100%;
+  width:0%;
+  background:linear-gradient(90deg,var(--accent),var(--accent2));
+  transition:width .4s;
+}
+
+.meter-label {
+  display:flex;
+  justify-content:space-between;
+  font-size:11px;
+  color:var(--muted);
+  margin-top:17px;
+}
+
+.meter-track {
+  height:8px;
+  background:#26354d;
+  border-radius:20px;
+  overflow:hidden;
+  margin-top:7px;
+}
+
+.meter-fill {
+  height:100%;
+  width:0%;
+  background:linear-gradient(90deg,#7c8cff,#43e0c0);
+  transition:width .5s;
+}
+
+.level-tag {
+  color:var(--accent);
+  font-size:12px;
+  font-weight:bold;
+  letter-spacing:2px;
+}
+
+h2 {
+  font-size:24px;
+  margin:10px 0;
+}
+
+.question {
+  color:#dce7fa;
+  line-height:1.7;
+  margin:18px 0;
+}
+
+.puzzle {
+  background:#0b1424;
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:20px 12px;
+  text-align:center;
+  font-size:clamp(19px,5vw,27px);
+  font-weight:bold;
+  letter-spacing:2px;
+  margin:18px 0;
+  overflow-wrap:anywhere;
+}
+
+.choices {
+  display:grid;
+  gap:10px;
+  margin-top:15px;
+}
+
+.choice {
+  width:100%;
+  text-align:left;
+  padding:15px;
+  border-radius:12px;
+  border:1px solid var(--line);
+  color:var(--text);
+  background:var(--panel2);
+  cursor:pointer;
+  transition:.2s;
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+
+.choice:hover {
+  border-color:var(--accent);
+  background:#1b3049;
+}
+
+.choice:disabled {
+  cursor:default;
+  opacity:.8;
+}
+
+.choice.correct {
+  border-color:var(--accent);
+  background:#123b39;
+}
+
+.choice.wrong {
+  border-color:var(--danger);
+  background:#44202d;
+}
+
+.choice-letter {
+  width:28px;
+  height:28px;
+  flex-shrink:0;
+  display:grid;
+  place-items:center;
+  border-radius:8px;
+  background:#293b56;
+  font-size:12px;
+}
+
+.feedback {
+  min-height:25px;
+  margin-top:16px;
+  font-size:14px;
+  line-height:1.5;
+}
+
+.success { color:var(--accent); }
+.error { color:var(--danger); }
+
+.actions {
+  display:flex;
+  gap:10px;
+  margin-top:15px;
+}
+
+.actions button { flex:1; }
+
+.hint-box {
+  background:#202c45;
+  border-left:3px solid var(--accent2);
+  padding:13px;
+  border-radius:8px;
+  color:#cbd8f0;
+  font-size:13px;
+  line-height:1.5;
+  margin-top:13px;
+}
+
+.stat-grid {
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:12px;
+  margin:20px 0;
+}
+
+.stat {
+  background:#0b1424;
+  border:1px solid var(--line);
+  padding:17px;
+  border-radius:13px;
+  text-align:center;
+}
+
+.stat strong {
+  display:block;
+  font-size:25px;
+  color:var(--accent);
+  margin-bottom:6px;
+}
+
+.stat span {
+  font-size:11px;
+  color:var(--muted);
+  letter-spacing:1px;
+}
+
+.footer {
+  text-align:center;
+  color:#637692;
+  font-size:11px;
+  margin-top:25px;
+}
+
+@media(max-width:450px) {
+  .card { padding:18px; }
+  .actions { flex-direction:column; }
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<header>
+  <div class="logo">ONLINE EDITION</div>
+  <h1>PALARO NI KUYA JAYMARK 2026</h1>
+  <div class="subtitle">THE ULTIMATE BRAIN CHALLENGE</div>
+</header>
+
+<section id="welcome" class="card center">
+  <div style="font-size:48px;margin-bottom:10px;">🧠</div>
+  <h2>ARE YOU READY?</h2>
+  <p class="muted">
+    Welcome to the ultimate mind challenge!<br>
+    Ten levels. Random puzzles. One mission.<br><br>
+    Think carefully, observe the patterns, and solve every challenge.
+  </p>
+
+  <div class="stat-grid">
+    <div class="stat">
+      <strong>10</strong>
+      <span>LEVELS</span>
+    </div>
+    <div class="stat">
+      <strong>3</strong>
+      <span>HINTS ONLY</span>
+    </div>
+  </div>
+
+  <p class="muted" style="font-size:12px;">
+    Your time and performance will be recorded.
+    There is no countdown. Take your time, but think smart!
+  </p>
+
+  <button class="primary" onclick="startGame()">START CHALLENGE</button>
+</section>
+
+<section id="game" class="hidden">
+  <div class="top-info">
+    <span id="levelCounter">LEVEL 1 / 10</span>
+    <span id="hintCounter">HINTS: 3</span>
+    <span id="mistakeCounter">MISTAKES: 0</span>
+  </div>
+
+  <div class="progress-track">
+    <div id="progressFill" class="progress-fill"></div>
+  </div>
+
+  <div class="card">
+    <div class="level-tag" id="levelTag">LEVEL 01</div>
+    <h2 id="levelTitle">The Sequence</h2>
+    <p id="question" class="question"></p>
+    <div id="puzzle" class="puzzle"></div>
+
+    <div id="choices" class="choices"></div>
+
+    <div id="feedback" class="feedback"></div>
+
+    <div id="hintBox" class="hint-box hidden"></div>
+
+    <div class="actions">
+      <button class="secondary" id="hintButton" onclick="useHint()">💡 Use Hint</button>
+      <button class="secondary hidden" id="nextButton" onclick="nextLevel()">NEXT LEVEL →</button>
+    </div>
+  </div>
+
+  <div class="meter-label">
+    <span>TIME CONSUMED</span>
+    <span id="timeText">0 seconds</span>
+  </div>
+  <div class="meter-track">
+    <div id="timeFill" class="meter-fill"></div>
+  </div>
+  <p class="muted" style="font-size:11px;">
+    This meter shows your time spent in the challenge.
+  </p>
+</section>
+
+<section id="results" class="card center hidden">
+  <div style="font-size:55px;">🏆</div>
+  <h2>CHALLENGE COMPLETED!</h2>
+  <p class="muted">You have conquered all ten levels.</p>
+
+  <div class="stat-grid">
+    <div class="stat">
+      <strong id="finalTime">0:00</strong>
+      <span>TIME COMPLETED</span>
+    </div>
+    <div class="stat">
+      <strong id="finalMistakes">0</strong>
+      <span>MISTAKES</span>
+    </div>
+    <div class="stat">
+      <strong id="finalAccuracy">100%</strong>
+      <span>ACCURACY</span>
+    </div>
+    <div class="stat">
+      <strong id="finalHints">0</strong>
+      <span>HINTS USED</span>
+    </div>
+  </div>
+
+  <h2 id="rating" style="color:var(--accent);">MASTER MIND</h2>
+  <p id="resultMessage" class="muted"></p>
+
+  <button class="primary" onclick="startGame()">PLAY AGAIN</button>
+</section>
+
+<div class="footer">
+  PALARO NI KUYA JAYMARK 2026 • ONLINE EDITION
+</div>
+
+</div>
+
+<script>
+let level = 0;
+let mistakes = 0;
+let attempts = 0;
+let correctAnswers = 0;
+let hintsLeft = 3;
+let hintsUsed = 0;
+let startTime = 0;
+let elapsed = 0;
+let timerInterval = null;
+let currentPuzzle = null;
+let solved = false;
+
+const $ = id => document.getElementById(id);
+
+function randomInt(min,max) {
+  return Math.floor(Math.random()*(max-min+1))+min;
+}
+
+function shuffle(arr) {
+  return [...arr].sort(()=>Math.random()-.5);
+}
+
+function formatTime(seconds) {
+  let m = Math.floor(seconds/60);
+  let s = seconds%60;
+  return m + ":" + String(s).padStart(2,"0");
+}
+
+function makePuzzle(title,question,display,answer,options,hint) {
+  return {
+    title,
+    question,
+    display,
+    answer:String(answer),
+    options:shuffle([...new Set(options.map(String))]),
+    hint
+  };
+}
+
+function generatePuzzle(n) {
+  let a,b,c,answer,options,word;
+
+  switch(n) {
+
+    case 0:
+      a = randomInt(2,10);
+      b = randomInt(3,8);
+      return makePuzzle(
+        "The Sequence",
+        "Find the missing number. Study the pattern carefully.",
+        `${a}, ${a+b}, ${a+2*b}, ${a+3*b}, ?`,
+        a+4*b,
+        [a+4*b,a+3*b,a+5*b,a+4*b+3],
+        "Check the difference between consecutive numbers."
+      );
+
+    case 1:
+      c = randomInt(1,9);
+      return makePuzzle(
+        "Hidden Pattern",
+        "Every number follows the same mathematical rule. What comes next?",
+        `${1+c}, ${4+c}, ${9+c}, ${16+c}, ?`,
+        25+c,
+        [25+c,24+c,30+c,36+c],
+        "Think about square numbers: 1, 4, 9, 16, 25..."
+      );
+
+    case 2:
+      a = randomInt(4,12);
+      answer = a*3+1;
+      return makePuzzle(
+        "Pattern Intruder",
+        "Three numbers belong together. Identify the one that does NOT belong.",
+        `${a*5}     ${answer}     ${a*7}     ${a*6}`,
+        answer,
+        [answer,a*5,a*6,a*7],
+        "Look for a shared mathematical property among three choices."
+      );
+
+    case 3:
+      word = ["MIND","CODE","GAME","PLAY","LOCK","BRAIN"][randomInt(0,5)];
+      let shift = randomInt(1,4);
+      let encrypted = word.split("").map(ch =>
+        String.fromCharCode(((ch.charCodeAt(0)-65+shift)%26)+65)
+      ).reverse().join("");
+
+      return makePuzzle(
+        "The Secret Code",
+        `The message was encrypted by shifting every letter forward ${shift} position${shift>1?"s":""}, then reversing the word. Decode it.`,
+        encrypted,
+        word,
+        [word,word.split("").reverse().join(""),"CODE","MIND","GAME"].filter((v,i,arr)=>arr.indexOf(v)===i),
+        "Reverse the letters first. Then shift each letter backward."
+      );
+
+    case 4:
+      a = randomInt(3,12);
+      b = randomInt(2,9);
+      answer = a*b+a;
+      return makePuzzle(
+        "The Math Trap",
+        "Solve the equation. Remember the order of operations.",
+        `${a} × ${b} + ${a} = ?`,
+        answer,
+        [answer, a*(b+a), answer+a, answer-b],
+        "Multiplication comes before addition."
+      );
+
+    case 5:
+      return makePuzzle(
+        "The Truth Test",
+        "Exactly ONE statement below is TRUE. Where is the key?",
+        "A: The key is in Box B.\nB: The key is NOT in Box B.\nC: The key is NOT in Box A.",
+        "BOX A",
+        ["BOX A","BOX B","BOX C","CANNOT BE DETERMINED"],
+        "Test each possible box and count how many statements become true."
+      );
+
+    case 6:
+      return makePuzzle(
+        "The Wrong Labels",
+        "Three boxes are labeled APPLES, ORANGES, and MIXED. ALL labels are wrong. You may pick one fruit from only one box. Which box should you choose first to identify all three boxes?",
+        "BOX 1: APPLES\nBOX 2: ORANGES\nBOX 3: MIXED",
+        "BOX 3",
+        ["BOX 1","BOX 2","BOX 3","ANY BOX"],
+        "Choose the box whose label tells you the least about its actual contents."
+      );
+
+    case 7:
+      a = randomInt(2,9);
+      b = randomInt(3,10);
+      answer = a+b+5;
+      return makePuzzle(
+        "The Missing Grid",
+        "A number grid follows a simple rule. Find the missing value.",
+        `${a} + ${b} + 5 = ?`,
+        answer,
+        [answer,answer+2,answer+3,answer+5],
+        "Combine all three numbers."
+      );
+
+    case 8:
+      word = ["BRAIN","LOGIC","THINK","SMART","QUEST"][randomInt(0,4)];
+      shift = randomInt(1,3);
+      let coded = word.split("").map(ch =>
+        String.fromCharCode(((ch.charCodeAt(0)-65+shift)%26)+65)
+      ).reverse().join("");
+
+      return makePuzzle(
+        "Double Encryption",
+        `This word was shifted forward ${shift} position${shift>1?"s":""} and then reversed. What is the original word?`,
+        `ENCRYPTED: ${coded}`,
+        word,
+        [word,"SMART","LOGIC","THINK","QUEST"].filter((v,i,arr)=>arr.indexOf(v)===i),
+        "Undo the operations in reverse order: reverse first, then shift backward."
+      );
+
+    case 9:
+      a = randomInt(1,10);
+      answer = 36+a;
+      return makePuzzle(
+        "The Final Pattern",
+        "This is your final challenge. Find the next number in the sequence.",
+        `${1+a}, ${4+a}, ${9+a}, ${16+a}, ${25+a}, ?`,
+        answer,
+        [answer,answer+5,answer-5,answer+10],
+        "The numbers are perfect squares with the same number added to each."
+      );
+  }
+}
+
+function startGame() {
+  clearInterval(timerInterval);
+
+  level = 0;
+  mistakes = 0;
+  attempts = 0;
+  correctAnswers = 0;
+  hintsLeft = 3;
+  hintsUsed = 0;
+  elapsed = 0;
+  startTime = Date.now();
+
+  $("welcome").classList.add("hidden");
+  $("results").classList.add("hidden");
+  $("game").classList.remove("hidden");
+
+  timerInterval = setInterval(updateTimer,1000);
+
+  loadLevel();
+}
+
+function updateTimer() {
+  elapsed = Math.floor((Date.now()-startTime)/1000);
+  $("timeText").textContent = elapsed + " seconds";
+
+  // Meter represents time consumed, not a countdown.
+  let percent = Math.min((elapsed/600)*100,100);
+  $("timeFill").style.width = percent + "%";
+}
+
+function loadLevel() {
+  solved = false;
+  currentPuzzle = generatePuzzle(level);
+
+  $("levelCounter").textContent = `LEVEL ${level+1} / 10`;
+  $("hintCounter").textContent = `HINTS: ${hintsLeft}`;
+  $("mistakeCounter").textContent = `MISTAKES: ${mistakes}`;
+  $("progressFill").style.width = `${level*10}%`;
+
+  $("levelTag").textContent = `LEVEL ${String(level+1).padStart(2,"0")}`;
+  $("levelTitle").textContent = currentPuzzle.title;
+  $("question").textContent = currentPuzzle.question;
+  $("puzzle").textContent = currentPuzzle.display;
+
+  $("feedback").textContent = "";
+  $("feedback").className = "feedback";
+  $("hintBox").classList.add("hidden");
+  $("hintBox").textContent = "";
+
+  $("hintButton").classList.remove("hidden");
+  $("hintButton").disabled = hintsLeft<=0;
+  $("nextButton").classList.add("hidden");
+
+  let choices = $("choices");
+  choices.innerHTML = "";
+
+  currentPuzzle.options.forEach((option,index)=>{
+    let btn = document.createElement("button");
+    btn.className = "choice";
+
+    let letter = document.createElement("span");
+    letter.className = "choice-letter";
+    letter.textContent = String.fromCharCode(65+index);
+
+    let label = document.createElement("span");
+    label.textContent = option;
+
+    btn.appendChild(letter);
+    btn.appendChild(label);
+
+    btn.onclick = ()=>checkAnswer(option,btn);
+
+    choices.appendChild(btn);
+  });
+}
+
+function checkAnswer(selected,button) {
+  if(solved) return;
+
+  attempts++;
+
+  if(selected === currentPuzzle.answer) {
+    solved = true;
+    correctAnswers++;
+
+    button.classList.add("correct");
+
+    $("feedback").textContent = "✓ CORRECT! Well done. You solved this level.";
+    $("feedback").className = "feedback success";
+
+    document.querySelectorAll(".choice").forEach(btn=>{
+      btn.disabled = true;
+    });
+
+    $("hintButton").classList.add("hidden");
+    $("nextButton").classList.remove("hidden");
+
+  } else {
+    mistakes++;
+    button.classList.add("wrong");
+    button.disabled = true;
+
+    $("mistakeCounter").textContent = `MISTAKES: ${mistakes}`;
+    $("feedback").textContent = "✕ Not quite. Try another answer!";
+    $("feedback").className = "feedback error";
+  }
+}
+
+function useHint() {
+  if(hintsLeft<=0 || solved) return;
+
+  hintsLeft--;
+  hintsUsed++;
+
+  $("hintCounter").textContent = `HINTS: ${hintsLeft}`;
+  $("hintButton").disabled = hintsLeft<=0;
+
+  $("hintBox").textContent = "💡 HINT: " + currentPuzzle.hint;
+  $("hintBox").classList.remove("hidden");
+
+  if(hintsLeft===0) {
+    $("hintButton").textContent = "NO HINTS LEFT";
+  }
+}
+
+function nextLevel() {
+  level++;
+
+  if(level>=10) {
+    finishGame();
+  } else {
+    loadLevel();
+  }
+}
+
+function finishGame() {
+  clearInterval(timerInterval);
+
+  elapsed = Math.floor((Date.now()-startTime)/1000);
+
+  $("game").classList.add("hidden");
+  $("results").classList.remove("hidden");
+
+  $("progressFill").style.width = "100%";
+
+  $("finalTime").textContent = formatTime(elapsed);
+  $("finalMistakes").textContent = mistakes;
+  $("finalHints").textContent = hintsUsed;
+
+  let accuracy = attempts>0
+    ? Math.round((correctAnswers/attempts)*100)
+    : 100;
+
+  $("finalAccuracy").textContent = accuracy + "%";
+
+  let rating,message;
+
+  if(mistakes===0 && hintsUsed===0) {
+    rating = "PERFECT GENIUS";
+    message = "Flawless performance! You solved every challenge without a single mistake or hint.";
+  } else if(accuracy>=85) {
+    rating = "MASTER MIND";
+    message = "Outstanding performance! You have a sharp and analytical mind.";
+  } else if(accuracy>=65) {
+    rating = "BRAIN CHAMPION";
+    message = "Great job! You showed patience, focus, and problem-solving skills.";
+  } else {
+    rating = "CHALLENGE SURVIVOR";
+    message = "You made it to the finish line! Keep sharpening your mind and try again.";
+  }
+
+  $("rating").textContent = rating;
+  $("resultMessage").textContent = message;
+}
+</script>
+
+</body>
+</html>
